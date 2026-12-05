@@ -861,7 +861,7 @@ function check() {
   renderScore();
 }
 function renderScore() {
-  $('score').innerHTML = `Pont: <b>${S.score} / ${S.total}</b>${S.streak >= 2 ? ` · Sorozat: <b>${S.streak}</b> 🔥` : ''}`;
+  $('score').innerHTML = `Pont: <b>${S.score} / ${S.total}</b>${S.streak >= 2 ? ` · Streak: <b>${S.streak}</b> 🔥` : ''}`;
 }
 
 /* ---------- előjelváltó (±) gomb – a mobil számbillentyűzeten nincs mínuszjel ---------- */
