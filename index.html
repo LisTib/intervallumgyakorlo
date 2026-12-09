@@ -316,6 +316,7 @@ const TYPE_LABEL = { draw: 'Ábrázolás számegyenesen', read: 'Leolvasás szá
 
 function newTask() {
   S.answered = false;
+  if (window.Gamify) Gamify.newTask();
   S.type = S.mode === 'mixed' ? ['draw', 'read', 'rel2int', 'int2rel', 'setops'][ri(0, 4)] : S.mode;
   if (S.type === 'setops') { S.set = genSetTask(); S.task = null; }
   else {
@@ -746,7 +747,7 @@ function checkSet() {
   if (w.err) { fb.className = 'fb warn'; fb.innerHTML = `<h3>Figyelem! (felírás)</h3>${esc(w.err)}`; return; }
   const t = S.set, op = OPS[t.op], R = t.R;
   const ok1 = setEq(p.comps, R), ok2 = setEq(w.comps, R), ok = ok1 && ok2;
-  S.total++; if (ok) { S.score++; S.streak++; } else S.streak = 0;
+  S.total++; if (ok) { S.score++; S.streak++; } else S.streak = 0; if (window.Gamify) Gamify.report({ task: S.type, correct: !!ok });
   S.answered = true;
   const mark = b => b ? '<span class="ok-i">✔ helyes</span>' : '<span class="bad-i">✘ hibás</span>';
   let html = ok
@@ -842,7 +843,7 @@ function check() {
   const fb = $('fb');
   if (st.err) { fb.className = 'fb warn'; fb.innerHTML = `<h3>Figyelem!</h3>${esc(st.err)}`; return; }
   const co = S.task, ok = eq(st, co);
-  S.total++; if (ok) { S.score++; S.streak++; } else S.streak = 0;
+  S.total++; if (ok) { S.score++; S.streak++; } else S.streak = 0; if (window.Gamify) Gamify.report({ task: S.type, correct: !!ok });
   S.answered = true;
   const ans = `<div class="ans">Helyes válasz: <b>${esc(fmtInt(co))}</b> &nbsp;=&nbsp; <b>${esc(fmtSet(co))}</b></div>`;
   if (ok) {
@@ -910,5 +911,7 @@ setNotation(S.notation);
 setMode('draw');
 })();
 </script>
+<script src="https://webfelgen.hu/static/gamify.js"></script>
+<script>if (window.Gamify) Gamify.init({ topic: 'intervallum' });</script>
 </body>
 </html>
